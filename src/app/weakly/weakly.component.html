@@ -1,0 +1,18 @@
+@if (loading) {
+<div class="d-flex justify-content-center align-items-center mt-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+} @else {
+<div class="container justify-content-around d-flex gap-3 overflow-auto mt-5">
+  @for (day of weekly; track day.date) {
+  <div class="weekly-card border p-3 text-center flex-shrink-0">
+    <img [src]="day.icon" [alt]="day.condition" class="mb-2" />
+    <div class="day fw-bold">{{ day.day }}</div>
+    <div class="date text-muted">{{ day.date }}</div>
+    <div class="temp mt-1">{{ day.temp }}°</div>
+  </div>
+  }
+</div>
+}

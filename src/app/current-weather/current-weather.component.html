@@ -1,0 +1,46 @@
+@if (currentWeather) {
+<div class="page-bg">
+  <div class="container">
+    <div class="city">
+      <div class="city-content">
+        <h1 class="mb-2">{{ currentWeather.city }}</h1>
+
+        <p class="subtitle mb-4">Update at {{ currentWeather.updatedAt }}</p>
+
+        <div class="stats-info">
+          <div class="stat-card">
+            <mat-icon>air</mat-icon>
+            <div class="stat-text">
+              <p class="stat-title">Wind</p>
+              <p class="stat-value">{{ currentWeather.wind }} km/h</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <mat-icon>cloud</mat-icon>
+            <div class="stat-text">
+              <p class="stat-title">Rain</p>
+              <p class="stat-value">{{ currentWeather.rain }}%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temp-card">
+        <p class="label">Today</p>
+        <div class="temp-icon">
+          <img
+            [src]="currentWeather.icon"
+            alt="{{ currentWeather.condition }}"
+          />
+        </div>
+        <div class="temp">{{ currentWeather.temp }}°C</div>
+
+        <div class="range">
+          {{ currentWeather.tempMin }}° - {{ currentWeather.tempMax }}°
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,49 @@
+@if (loading) {
+<div class="d-flex justify-content-center align-items-center mt-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+} @else {
+<div class="container hourly-container position-relative">
+  <div class="scroll d-flex gap-2">
+    <button class="scroll-btn" (click)="scrollLeft()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <button class="scroll-btn" (click)="scrollRight()">
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+
+  <div class="hourly-scroll d-flex gap-3 overflow-auto">
+    @for (h of hours; track h.time) {
+    <div class="hourly-card">
+      <img [src]="h.icon" />
+
+      <div class="pill-group">
+        <span class="pill dark">{{ h.day }}</span>
+        <span class="pill light">{{ h.time }}</span>
+      </div>
+
+      <div class="temp-main">
+        <span class="temp-big">{{ h.temp }}°</span>
+        <span class="temp-small">{{ h.tempmax }}°</span>
+      </div>
+
+      <div class="deg">
+        <div class="deg-info">
+          <span><mat-icon>air</mat-icon> </span>
+          <p>{{ h.wind }}</p>
+        </div>
+        <div class="deg-info">
+          <span><mat-icon>cloud</mat-icon> </span>
+          <p>{{ h.rain }}</p>
+        </div>
+      </div>
+
+      <p class="desc">{{ h.desc }}</p>
+    </div>
+    }
+  </div>
+</div>
+}
