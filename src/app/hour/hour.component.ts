@@ -1,4 +1,10 @@
-import { Component, inject, Input, OnChanges } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  OnChanges,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { ForecastApiItem, ForecastApiResponse } from '../type/weather-type';
 import { WeatherService } from '../service/weather.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,10 +14,14 @@ import moment from 'moment';
   selector: 'app-hour',
   imports: [MatIconModule],
   templateUrl: './hour.component.html',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   styleUrl: './hour.component.css',
 })
 export class HourComponent implements OnChanges {
   @Input() city: string = '';
+  @Input() lat!: number;
+  @Input() lon!: number;
+
   @Input() timezone: number = 0;
   loading: boolean = false;
   hours: any[] = [];
@@ -19,14 +29,13 @@ export class HourComponent implements OnChanges {
   private weatherService = inject(WeatherService);
 
   ngOnChanges() {
-    if (this.city) {
-      this.loadHourly(this.city);
+    if (this.lat && this.lon) {
+      this.loadHourly();
     }
   }
-
-  loadHourly(city: string) {
+  loadHourly() {
     this.loading = true;
-    this.weatherService.getToday(city).subscribe({
+    this.weatherService.getTodayByCoord(this.lat, this.lon).subscribe({
       next: (res) => {
         this.hours = res.list.map((item) => this.mapForecastItemToView(item));
         this.loading = false;
@@ -42,6 +51,7 @@ export class HourComponent implements OnChanges {
     const formatTime = moment.unix(item.dt).utcOffset(this.timezone / 60);
 
     return {
+      dt: item.dt,
       day: formatTime.format('ddd'),
       time: formatTime.format('h:mm A'),
       icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`,
@@ -51,14 +61,5 @@ export class HourComponent implements OnChanges {
       rain: `${Math.round((item.pop || 0) * 100)}%`,
       desc: item.weather[0].description,
     };
-  }
-  scrollLeft() {
-    const el = document.querySelector('.hourly-scroll') as HTMLElement;
-    el.scrollBy({ left: -150, behavior: 'smooth' });
-  }
-
-  scrollRight() {
-    const el = document.querySelector('.hourly-scroll') as HTMLElement;
-    el.scrollBy({ left: 150, behavior: 'smooth' });
   }
 }

@@ -1,56 +1,58 @@
-<div class="container pt-4">
-  <div class="searchbar">
-    <div class="d-flex gap-3 search-box">
-      <input
-        [(ngModel)]="currentCity"
-        type="text"
-        class="form-control rounded-pill px-4"
-        placeholder="Search city..."
-      />
-      <button
-        class="btn btn-primary rounded-pill px-4"
-        (click)="onSearch(currentCity)"
-      >
-        Search
-      </button>
+<div class="dark-layout min-vh-100">
+  <div class="container pt-4">
+    <div class="searchbar">
+      <div class="d-flex gap-3 search-box">
+        <input
+          [(ngModel)]="currentCity"
+          type="text"
+          class="form-control dark-input rounded-pill px-4"
+          placeholder="Search city..."
+        />
+        <button class="btn btn-accent rounded-pill px-4" (click)="onSearch()">
+          Search
+        </button>
+      </div>
     </div>
   </div>
-</div>
-@if (loading) {
-<div class="d-flex justify-content-center align-items-center mt-5">
-  <div class="spinner-border text-primary" role="status">
-    <span class="visually-hidden">Loading...</span>
-  </div>
-</div>
-} @if (!loading && currentWeather) {
-<app-current-weather [currentWeather]="currentWeather"></app-current-weather>
 
-<div class="container mt-5">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="tabs">
-      <span
-        class="tab"
-        [class.active]="activeTab === 'today'"
-        (click)="activeTab = 'today'"
-        >Today</span
-      >
-      <span
-        class="tab"
-        [class.active]="activeTab === 'weekly'"
-        (click)="activeTab = 'weekly'"
-        >Weekly</span
-      >
+  @if (loading) {
+  <div class="d-flex justify-content-center align-items-center mt-5">
+    <div class="spinner-border text-info"></div>
+  </div>
+  } @if (!loading && currentWeather && currentCoord) {
+  <app-current-weather [currentWeather]="currentWeather"></app-current-weather>
+
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="tabs">
+        <span
+          class="tab"
+          [class.active]="activeTab === 'today'"
+          (click)="activeTab = 'today'"
+        >
+          Today
+        </span>
+        <span
+          class="tab"
+          [class.active]="activeTab === 'weekly'"
+          (click)="activeTab = 'weekly'"
+        >
+          Weekly
+        </span>
+      </div>
     </div>
   </div>
-</div>
 
-@if (activeTab === 'today') {
-<app-hour
-  [city]="currentWeather?.city"
-  [timezone]="currentWeather?.timezone || 0"
-></app-hour>
-} @if (activeTab === 'weekly') {<app-weakly
-  [city]="currentWeather?.city"
-  [timezone]="currentWeather?.timezone || 0"
-></app-weakly>
-} }
+  @if (activeTab === 'today') {
+  <app-hour
+    [lat]="currentCoord.lat"
+    [lon]="currentCoord.lon"
+    [timezone]="currentWeather?.timezone || 0"
+  ></app-hour>
+  } @if (activeTab === 'weekly') {
+  <app-weakly
+    [city]="currentWeather?.city"
+    [timezone]="currentWeather?.timezone || 0"
+  ></app-weakly>
+  } }
+</div>

@@ -6,7 +6,8 @@ import { FormsModule } from '@angular/forms';
 import moment from 'moment';
 import { CurrentWeatherComponent } from '../current-weather/current-weather.component';
 import { WeaklyComponent } from '../weakly/weakly.component';
-
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-layout',
   imports: [
@@ -14,27 +15,58 @@ import { WeaklyComponent } from '../weakly/weakly.component';
     FormsModule,
     CurrentWeatherComponent,
     WeaklyComponent,
+    MatSnackBarModule,
   ],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css',
 })
 export class LayoutComponent {
   private weatherService = inject(WeatherService);
-
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
   loading: boolean = false;
   currentWeather: any;
   currentCity: string = '';
-  activeTab: 'today' | 'weekly' = 'today';
-  ngOnInit() {
-    this.loadCurrent();
-  }
+  citySuggestions: any[] = [];
+  isSuggestLoading = false;
+  displayCity = '';
+  currentCoord?: { lat: number; lon: number };
 
+  private snackBar = inject(MatSnackBar);
+  activeTab: 'today' | 'weekly' = 'today';
+
+  DEFAULT_LOCATION = {
+    lat: 21.0285,
+    lon: 105.8542,
+    name: 'Ha Noi',
+  };
+  ngOnInit() {
+    this.route.queryParamMap.subscribe((params) => {
+      const lat = params.get('lat');
+      const lon = params.get('lon');
+      const name = params.get('name');
+
+      if (lat && lon) {
+        this.displayCity = name || '';
+        this.currentCity = name || '';
+        this.loadCurrentByCoord(+lat, +lon);
+      } else {
+        this.displayCity = this.DEFAULT_LOCATION.name;
+        this.currentCity = this.DEFAULT_LOCATION.name;
+        this.loadCurrentByCoord(
+          this.DEFAULT_LOCATION.lat,
+          this.DEFAULT_LOCATION.lon
+        );
+      }
+    });
+  }
   mapWeatherDataToViewData(data: WeatherApiResponse) {
-    const formatTime = moment.unix(data.dt).utcOffset(data.timezone / 60);
+    const localTime = moment.unix(data.dt).utcOffset(data.timezone / 60);
 
     return {
-      city: data.name,
-      updatedAt: formatTime.format('dddd, MMMM D'),
+      city: this.displayCity || data.name,
+      updatedAt: localTime.format('dddd, MMMM D'),
+      hour: localTime.hour(),
       temp: Math.round(data.main.temp),
       tempMin: Math.round(data.main.temp_min),
       tempMax: Math.round(data.main.temp_max),
@@ -46,24 +78,63 @@ export class LayoutComponent {
       icon: `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`,
     };
   }
-
-  loadCurrent(city: string = 'Ha Noi') {
+  loadCurrentByCoord(lat: number, lon: number) {
     this.loading = true;
-    this.weatherService.getCurrent(city).subscribe({
+    this.currentCoord = { lat, lon };
+    this.weatherService.getCurrentByCoord(lat, lon).subscribe({
       next: (res) => {
         this.currentWeather = this.mapWeatherDataToViewData(res);
+
         this.loading = false;
       },
       error: (err) => {
-        console.error('error', err);
+        console.error(err);
+        this.snackBar.open(`Cannot found "${this.currentCity}"`);
         this.loading = false;
       },
     });
   }
+  // loadCurrent(city: string = 'Ha Noi') {
+  //   this.loading = true;
+  //   this.weatherService.getCurrent(city).subscribe({
+  //     next: (res) => {
+  //       this.currentWeather = this.mapWeatherDataToViewData(res);
+  //       this.loading = false;
+  //     },
+  //     error: (err) => {
+  //       console.error('error', err);
+  //       this.loading = false;
+  //     },
+  //   });
+  // }
 
-  onSearch(city: string) {
-    if (!city.trim()) return;
-    this.currentCity = city;
-    this.loadCurrent(city);
+  onSearch() {
+    if (!this.currentCity.trim()) return;
+
+    this.weatherService.searchCity(this.currentCity).subscribe({
+      next: (cities) => {
+        if (!cities.length) {
+          this.snackBar.open('Cannot found this city', 'Close', {
+            duration: 3000,
+          });
+          return;
+        }
+
+        const city = cities[0];
+        const displayName =
+          city.local_names?.vi || city.local_names?.en || city.name;
+
+        this.router.navigate([], {
+          queryParams: {
+            lat: city.lat,
+            lon: city.lon,
+            name: displayName,
+          },
+        });
+      },
+      error: () => {
+        this.snackBar.open('Error', 'Close', { duration: 3000 });
+      },
+    });
   }
 }

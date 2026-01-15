@@ -1,3 +1,35 @@
+.dark-layout {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.search-box input.dark-input {
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 20px;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 15px;
+}
+
+.search-box input.dark-input::placeholder {
+  color: #94a3b8;
+}
+
+.search-box input.dark-input:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #38bdf8;
+}
+
+.btn-accent {
+  background: #38bdf8;
+  border: none;
+  color: #020617;
+  font-weight: 600;
+}
 .search-box input {
   flex: 1;
   height: 44px;
