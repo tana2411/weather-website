@@ -55,7 +55,7 @@ export class LayoutComponent {
         this.currentCity = this.DEFAULT_LOCATION.name;
         this.loadCurrentByCoord(
           this.DEFAULT_LOCATION.lat,
-          this.DEFAULT_LOCATION.lon
+          this.DEFAULT_LOCATION.lon,
         );
       }
     });
@@ -67,6 +67,7 @@ export class LayoutComponent {
       city: this.displayCity || data.name,
       updatedAt: localTime.format('dddd, MMMM D'),
       hour: localTime.hour(),
+      decs: data.weather[0].description,
       temp: Math.round(data.main.temp),
       tempMin: Math.round(data.main.temp_min),
       tempMax: Math.round(data.main.temp_max),
@@ -76,6 +77,9 @@ export class LayoutComponent {
         : data.clouds.all,
       condition: data.weather[0].main,
       icon: `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`,
+      humidity: data.main.humidity,
+      pressure: data.main.pressure,
+      visibility: Math.round(data.visibility / 1000),
     };
   }
   loadCurrentByCoord(lat: number, lon: number) {
@@ -122,7 +126,7 @@ export class LayoutComponent {
 
         const city = cities[0];
         const displayName =
-          city.local_names?.vi || city.local_names?.en || city.name;
+          city.local_names?.en || city.local_names?.vi || city.name;
 
         this.router.navigate([], {
           queryParams: {

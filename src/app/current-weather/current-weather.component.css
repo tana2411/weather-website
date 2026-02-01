@@ -32,7 +32,6 @@
 }
 
 .city-content {
-  max-width: 420px;
   position: relative;
   z-index: 1;
 }
@@ -50,11 +49,9 @@
 
 .stats-info {
   display: flex;
-  flex-direction: column;
   gap: 10px;
   margin-top: 32px;
 
-  width: 240px;
   padding: 14px;
 
   background: rgba(255, 255, 255, 0.14);
@@ -70,7 +67,9 @@
   padding: 14px 18px;
   border-radius: 20px;
 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .stat-card:hover {
@@ -112,14 +111,18 @@
 
   background: linear-gradient(180deg, #7c6be6, #2fd9ff);
 
-  box-shadow: 0 30px 60px rgba(124, 107, 230, 0.55),
+  box-shadow:
+    0 30px 60px rgba(124, 107, 230, 0.55),
     inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 .temp-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(124, 107, 230, 0.55),
+  box-shadow:
+    0 12px 28px rgba(124, 107, 230, 0.55),
     inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 .label {
@@ -157,7 +160,9 @@
   flex-direction: column;
   justify-content: space-between;
 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .hour-card:hover {
