@@ -90,13 +90,13 @@ mat-icon {
 }
 .deg {
   display: flex;
-  gap: 16px;
+  gap: 10px;
   opacity: 0.6;
   margin-bottom: 8px;
 }
 .deg-info {
   display: flex;
-  gap: 5px;
+  gap: 2px;
   align-items: flex-start;
 }
 .scroll {
